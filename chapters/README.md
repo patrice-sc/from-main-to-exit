@@ -1,0 +1,16 @@
+# Chapters
+
+1. [PC and Essential Tools](01-pc-and-tools.md)
+2. [VS Code](05-vscode.md)
+3. [AI-Assisted Learning](10-ai-assisted-learning.md)
+4. [Git and Repository Setup](15-git-and-repository.md)
+5. [From Operating System to Process](20-operating-system-to-process.md)
+6. [From the First Program to the Full Application](25-first-program-to-application.md)
+7. [JSON, JSONC, TOML, and YAML](30-configuration-file-formats.md)
+8. [Parquet and Data Ecosystem Governance](35-data-formats-and-governance.md)
+9. [Application and Transport Security](40-security-cve-owasp-csp-ssllabs.md)
+10. [Workload Identity and Access](45-workload-identity.md)
+11. [Deployment Packages, Virtual Machines, and Containers](50-deployment-packages-vms-containers.md)
+12. [OpenTelemetry](55-opentelemetry.md)
+13. [Aspire](60-aspire.md)
+14. [Legacy .NET Framework 4.x and Modernization](65-dotnet-framework-legacy-modernization.md)
