@@ -6,7 +6,7 @@ This roadmap collects possible learning topics; it is not a release schedule or 
 
 - **HTTP APIs and contracts:** REST, OpenAPI, versioning, idempotency, Problem Details, and correlating errors with trace IDs.
 - **Testing and data quality:** unit, integration, and end-to-end tests; schema and data-contract checks; and where browser and data-transformation tools fit.
-- **CI/CD and environment promotion:** how reviewed builds, database changes, configuration, and secrets move through development, UAT, and production.
+- **CI/CD and environment promotion:** how a reviewed, versioned build artifact is created once, validated, and promoted through development, UAT, and production; how approvals, configuration, secrets, and database migrations fit into that release process.
 
 ## Later Topics to Explore
 

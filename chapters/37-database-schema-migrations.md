@@ -34,6 +34,12 @@ EF Core is not the only option. Teams may use a separate database-change tool wh
 
 These tools solve related but different workflow needs; evaluate database support, review and approval process, migration history, licensing, and deployment integration. Avoid having EF Core and another tool independently own the same schema history. If ownership is split, define exactly which tables or changes each tool manages.
 
+## Schema Migrations and Database Engine Upgrades
+
+A schema migration changes the structure or contents of a database. A database engine upgrade changes the database software version. They are separate operations and may need separate plans: an application can require a schema migration even when the engine version stays the same, or an engine upgrade can affect the application without changing its schema.
+
+Managed database services may offer in-place upgrades or a blue/green process, where a new database environment is prepared before traffic is switched over. These options have provider-specific compatibility requirements, limitations, and downtime risks. Test the application against the target engine version, rehearse the upgrade and cutover, and keep a recovery plan. For examples, see the [Amazon RDS upgrade](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html) and [blue/green deployment](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html) guidance.
+
 ## Safer Schema Changes
 
 Schema changes can affect running applications and existing data. Before applying a migration to production:

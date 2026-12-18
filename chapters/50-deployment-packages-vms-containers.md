@@ -30,6 +30,8 @@ Containers normally share the host operating system's kernel, rather than each r
 
 Images, such as those described by the [Open Container Initiative (OCI) Image Specification](https://github.com/opencontainers/image-spec), help make dependencies consistent across environments. They do not automatically make an application secure or portable: base images need updates, configuration differs by environment, and state may need external storage.
 
+Docker and Podman are examples of tools for building or running containers. They can use OCI images, but their setup and some runtime behavior differ. Choose a tool that works for the team's operating systems and deployment target, and check its current installation and licensing requirements before standardizing on it.
+
 ## Why Containers Have Become Popular
 
 Containers are popular because they combine a repeatable application package with a relatively lightweight way to run it:
@@ -58,6 +60,14 @@ Cloud platforms offer separate services for storing container images and running
 - On Azure, [Azure Container Registry](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-intro) provides the image-registry role. For running workloads, [Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/overview) offers a managed application platform, while [Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/aks/what-is-aks) provides managed Kubernetes.
 
 These are not exact one-to-one matches: ECS uses AWS's orchestration model, whereas AKS is Kubernetes. Choose the runtime service according to the level of control and Kubernetes compatibility the application needs; the registry and runtime do not have to come from the same provider.
+
+## Build Once, Promote Deliberately
+
+A continuous integration and delivery (CI/CD) pipeline automates checks and the steps that prepare or release an application. A useful release process builds a versioned package or container image once, tests that artifact, and promotes that same artifact through development, user acceptance testing, and production. This makes it possible to identify which tested version is running in each environment.
+
+Promotion can pause for a review or approval at each environment. If a candidate is rejected, fix the source and build a new artifact rather than silently rebuilding a different version under the same identity. Supply environment-specific configuration when deploying, and keep secrets outside the artifact.
+
+Database changes are part of the release plan too. A migration may need to run before or after application deployment, and should be compatible with any old and new application versions that can run during the transition. See the [database schema migrations chapter](37-database-schema-migrations.md) for review and rollout strategies.
 
 ## Choosing and Operating a Deployment
 

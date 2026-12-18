@@ -24,6 +24,12 @@ In short, `aspire run` runs the application for development, while `aspire publi
 
 See the official references for [aspire run](https://aspire.dev/reference/cli/commands/aspire-run/) and [aspire publish](https://aspire.dev/reference/cli/commands/aspire-publish/) for prerequisites, options, and version-specific behavior.
 
+## Local Dependencies and Deployed Infrastructure
+
+An application can use the same kind of dependency in different ways across environments. For local development, an AppHost might start a PostgreSQL container with a persistent data volume. A deployed application might instead connect to a managed PostgreSQL service. The application still needs a connection, but the service that provides the database can differ.
+
+Keep that boundary clear: Aspire can describe and coordinate application resources, while an infrastructure tool such as Terraform can provision cloud resources such as a network or managed database. Configure the deployed connection through the environment's configuration and secret-management mechanisms; do not place production credentials in the AppHost source or container image. Aspire publishing produces artifacts for a configured target, but does not by itself provision every cloud resource the application depends on.
+
 ## Learning Path
 
 1. Run a small ASP.NET Core application with an AppHost.
