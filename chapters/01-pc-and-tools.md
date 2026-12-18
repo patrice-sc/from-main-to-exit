@@ -39,6 +39,31 @@ winget upgrade --id Git.Git --exact
 
 See the [`winget show`](https://learn.microsoft.com/en-us/windows/package-manager/winget/show) and [`winget upgrade`](https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade) references for command options.
 
+## Linux Development with WSL
+
+The [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/) lets you run a Linux distribution and its command-line tools alongside Windows. A distribution such as Ubuntu supplies Linux programs and its own package manager; WSL provides the Windows integration and the environment in which that distribution runs.
+
+To install WSL with its default Ubuntu distribution, Microsoft's documented command is:
+
+```powershell
+wsl --install
+```
+
+Installation may require a restart. On first launch, Ubuntu asks you to create a Linux user account. To choose another distribution, first see the [available distributions](https://learn.microsoft.com/en-us/windows/wsl/basic-commands#list-available-linux-distributions), then follow Microsoft's [WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install).
+
+Check which WSL components and distributions are installed:
+
+```powershell
+wsl --version
+wsl --list --verbose
+```
+
+The first command reports WSL component versions. The second lists installed distributions, whether they are running, and whether each uses WSL 1 or WSL 2. WSL 2 runs a Linux kernel in a lightweight virtual machine; WSL 1 uses a different architecture. Choose based on application and tool requirements, and read Microsoft's [WSL 1 and WSL 2 comparison](https://learn.microsoft.com/en-us/windows/wsl/compare-versions) before converting a distribution.
+
+Updating WSL with `wsl --update` updates the WSL platform, not the Linux packages inside a distribution. Use that distribution's package manager to update its programs. The [WSL basic commands reference](https://learn.microsoft.com/en-us/windows/wsl/basic-commands) describes these commands and their effects.
+
+WSL distributions and WSL Containers are related but distinct: one provides a Linux environment for command-line programs, while the other provides a separate way to manage Linux containers on Windows. The [deployment chapter](50-deployment-packages-vms-containers.md) introduces WSL Containers.
+
 ## Language Runtimes and Project Tools
 
 An editor helps you work with code, but it does not necessarily run or build that code. A **runtime** executes a program; a **package manager** downloads and tracks reusable packages; and a **command-line tool** performs a focused development task. One product may provide several of these jobs, but they are still different roles.

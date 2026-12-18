@@ -32,6 +32,23 @@ Images, such as those described by the [Open Container Initiative (OCI) Image Sp
 
 Docker and Podman are examples of tools for building or running containers. They can use OCI images, but their setup and some runtime behavior differ. Choose a tool that works for the team's operating systems and deployment target, and check its current installation and licensing requirements before standardizing on it.
 
+## WSL Containers
+
+Microsoft announced [WSL Containers](https://blogs.windows.com/windowsdeveloper/2026/09/29/wsl-containers-now-generally-available/) as generally available in September 2026. The feature adds a Windows CLI, `wslc.exe` (also available through the `container.exe` alias), and an API that Windows applications can use to manage Linux containers. It is a distinct container runtime, not another name for Docker Desktop or Podman.
+
+The following read-only commands show the installed WSL components and the WSL Containers client and session state:
+
+```powershell
+wsl --version
+wslc.exe system info
+```
+
+The first reports WSL component versions; the second reports container-system information, including session state. The CLI is delivered with updated WSL; see Microsoft's [WSL basic commands](https://learn.microsoft.com/en-us/windows/wsl/basic-commands#update-wsl) and the [WSL release notes](https://github.com/microsoft/WSL/releases) before updating or installing it. Container filesystems are not a substitute for durable storage: use volumes for data that must outlive a container, and check the [architecture overview](https://devblogs.microsoft.com/commandline/wslc-architecture-deep-dive/) for how sessions and storage work.
+
+WSL Containers has its own command set and integration requirements, so do not assume that a Docker or Podman command, extension, or Compose workflow will work unchanged. Compose support was still on the roadmap in the GA announcement; check the current release notes before relying on it. Aspire is listed as an integration that can use WSL Containers as a container runtime; see the [Aspire chapter](60-aspire.md).
+
+For managed Windows environments, the announcement also describes Intune controls for enabling WSL Containers and restricting image registries, plus Microsoft Defender integration. Review the current [WSL enterprise guidance](https://learn.microsoft.com/en-us/windows/wsl/enterprise) with an organization's administrators before using it on a managed device.
+
 ## Why Containers Have Become Popular
 
 Containers are popular because they combine a repeatable application package with a relatively lightweight way to run it:

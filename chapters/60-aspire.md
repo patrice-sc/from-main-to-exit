@@ -14,6 +14,8 @@ The `aspire run` command runs an AppHost in development mode. It builds and star
 
 The dashboard helps you inspect the running components and investigate their telemetry. Pressing `Ctrl+C` requests a graceful shutdown of the AppHost.
 
+Microsoft's [WSL Containers announcement](https://blogs.windows.com/windowsdeveloper/2026/09/29/wsl-containers-now-generally-available/) lists Aspire as an integration that can use WSL Containers as a container runtime. This is another local runtime option; check the Aspire and WSL versions and prerequisites for the project. The [deployment chapter](50-deployment-packages-vms-containers.md) explains how WSL Containers differs from other container tools.
+
 ## Preparing for Deployment
 
 The `aspire publish` command generates deployment artifacts from the AppHost by executing the publishing steps registered in the application model. These artifacts are files that deployment tools can use. Their contents depend on the configured deployment target and publishing integration; they are not necessarily the same for every application.
