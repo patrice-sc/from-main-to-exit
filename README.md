@@ -47,4 +47,12 @@ See [ROADMAP.md](ROADMAP.md) for candidate topics that have not yet been written
 - [`src_/`](src_/) is a staging area for candidate code from other repositories. Record its origin and license, then review and move useful parts into `src/` incrementally.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for the shared branch-name and commit-message conventions.
 
+## Azure Pipelines
+
+The root [`azure-pipelines.yml`](azure-pipelines.yml) defines this repository's current CI pipeline. Keep it together while it remains small. When pipeline content needs to be reused or becomes difficult to navigate, put Azure Pipelines YAML templates under `pipelines/templates/`.
+
+If templates are later shared from another repository, declare that repository as an Azure Pipelines repository resource and reference its templates by repository alias. In Azure Pipelines, **resources** means external dependencies such as repositories, pipelines, containers, and packages; it does not mean YAML fragments. For that reason, use `pipelines/templates/` rather than a generic `resources/` folder for template files.
+
+See Microsoft's documentation on [YAML templates](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates?view=azure-devops) and [pipeline resources](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/resources?view=azure-devops).
+
 And here we go.
