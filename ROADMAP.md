@@ -5,8 +5,9 @@ This roadmap collects possible learning topics; it is not a release schedule or 
 ## Next Topics to Explore
 
 - **HTTP APIs and contracts:** REST, OpenAPI, versioning, idempotency, Problem Details, and correlating errors with trace IDs.
-- **Testing and data quality:** unit, integration, and end-to-end tests; schema and data-contract checks; and where browser and data-transformation tools fit.
-- **CI/CD and environment promotion:** how a reviewed, versioned build artifact is created once, validated, and promoted through development, UAT, and production; how approvals, configuration, secrets, and database migrations fit into that release process.
+- **Testing and data quality:** unit, integration, and end-to-end tests; schema and data-contract checks; where browser and data-transformation tools fit; and how AI can suggest test cases without replacing review of what those tests actually verify.
+- **AI-assisted specification-driven development:** turn goals into clear requirements, acceptance criteria, implementation tasks, and verification; compare [OpenSpec](https://openspec.dev/), [GitHub Spec Kit](https://github.com/github/spec-kit), and [BMAD](https://docs.bmad-method.org/), including when the added planning is useful and how to check AI-generated plans.
+- **CI/CD and environment promotion:** build and validate a versioned artifact once, then promote it through development, UAT, and production; explore how small, frequent releases shorten feedback loops and what review, testing, monitoring, and recovery are needed as AI increases code throughput.
 
 ## Later Topics to Explore
 
