@@ -1,0 +1,9 @@
+@baseUrl = http://localhost:5000
+
+### Get a greeting
+GET {{baseUrl}}/
+Accept: application/json
+
+### Get the OpenAPI document (Development environment)
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json

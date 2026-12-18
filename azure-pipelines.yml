@@ -40,10 +40,26 @@ steps:
     displayName: Build Hello World container
 
   - script: |
-      output="$(docker run --rm hello-world:$(Build.BuildId))"
-      printf '%s\n' "$output"
-      test "$output" = "Hello, world!"
-    displayName: Run Hello World container with Docker
+      set -euo pipefail
+      container_name="hello-world-$(Build.BuildId)"
+      docker run --detach --rm \
+        --name "$container_name" \
+        --publish 127.0.0.1:8080:8080 \
+        "hello-world:$(Build.BuildId)"
+      cleanup() {
+        docker stop "$container_name" >/dev/null 2>&1 || true
+      }
+      trap cleanup EXIT
+
+      for attempt in $(seq 1 30); do
+        if response="$(curl --fail --silent http://127.0.0.1:8080/)"; then
+          break
+        fi
+        sleep 1
+      done
+
+      test "${response:-}" = '{"message":"Hello, world!"}'
+    displayName: Run Hello World API container with Docker
 
   - script: |
       image="hello-world:$(Build.BuildId)"
