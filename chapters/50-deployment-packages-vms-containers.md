@@ -16,7 +16,7 @@ Packages are useful when deploying to existing servers, but consistent installat
 
 ## Virtual Machines
 
-A virtual machine (VM) is a computer simulated on physical hardware by software called a **hypervisor**. Each VM has its own guest operating system and kernel: the core that manages resources and processes.
+A virtual machine (VM) is an isolated computer environment created by software called a **hypervisor**. Each VM has its own guest operating system and kernel: the core that manages resources and processes.
 
 VMs provide a familiar environment for applications that need a full operating system, including traditional Windows services, IIS, and SQL Server. They can provide strong isolation, but each guest OS consumes resources and must be maintained and patched.
 

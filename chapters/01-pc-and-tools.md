@@ -6,7 +6,7 @@ This chapter is being developed. These initial notes introduce the Windows Packa
 
 ## Planned Topics
 
-- Hardware and operating system
+- Operating system and development environment
 - Package managers
 - Terminal and shell
 - Installing development tools

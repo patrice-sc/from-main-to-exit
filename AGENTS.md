@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository teaches programming and computer systems from first principles, beginning with what happens when a computer starts and progressing toward complete applications.
+This repository teaches programming and software systems from first principles, beginning with developer tools and progressing toward complete applications.
 
 ## Writing Guidelines
 

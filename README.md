@@ -13,12 +13,12 @@ The long-term learning journey is intended to follow this practical order. Some 
 2. Install VS Code and learn to use it for writing, navigation, and debugging.
 3. Use AI to brainstorm, explain concepts, compare approaches, and review ideas.
 4. Install and learn Git, then create the first repository.
-5. Study what happens before software starts: firmware, boot, the operating system, and processes.
+5. Learn how operating systems and processes support running software.
 6. Build the smallest useful programs, then gradually add files, libraries, networking, databases, and infrastructure.
 
 AI is part of the learning process, but every result is checked, understood, and tested. Git records the journey so that ideas and decisions remain available over time.
 
-This repository starts in the era of AI and is written from the perspective of an experienced developer approaching retirement. It is a place to document, explain, and revisit programming from first principles: from the moment a computer starts, through operating systems and software, all the way to an application running and eventually exiting.
+This repository starts in the era of AI and is written from the perspective of an experienced developer approaching retirement. It is a place to document, explain, and revisit programming from first principles: from developer tools, through operating systems and software, all the way to an application running and eventually exiting.
 
 ## Chapter Skeleton
 
