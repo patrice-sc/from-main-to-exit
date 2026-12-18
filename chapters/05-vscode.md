@@ -20,6 +20,8 @@ The [integrated terminal](https://code.visualstudio.com/docs/terminal/basics) ru
 
 [Git](https://git-scm.com/) is a version-control tool that records changes to files. [GitHub](https://github.com/) is an online service for hosting Git repositories and collaborating on projects. A project can use Git on a computer without GitHub; GitHub provides a shared home for a repository and related collaboration.
 
+For a hands-on introduction to repositories, commits, branches, and remotes, see the [Git and Version Control chapter](07-git.md).
+
 GitHub is popular because it combines repository hosting with tools people use around the code:
 
 - [**Pull requests**](https://docs.github.com/en/pull-requests/reference/pull-requests) let people propose changes, discuss them, and review them before merging.

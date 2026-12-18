@@ -27,6 +27,7 @@ See [ROADMAP.md](ROADMAP.md) for candidate topics that have not yet been written
 
 - [PC and Essential Tools](chapters/01-pc-and-tools.md)
 - [Visual Studio Code](chapters/05-vscode.md)
+- [Git and Version Control](chapters/07-git.md)
 - [Agent Instructions and Repository Conventions](chapters/10-agent-instructions-and-repository-conventions.md)
 - [JSON, JSONC, TOML, and YAML](chapters/30-configuration-file-formats.md)
 - [Parquet and Data Ecosystem Governance](chapters/35-data-formats-and-governance.md)

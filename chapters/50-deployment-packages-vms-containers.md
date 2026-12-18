@@ -84,6 +84,21 @@ A continuous integration and delivery (CI/CD) pipeline automates checks and the 
 
 Promotion can pause for a review or approval at each environment. If a candidate is rejected, fix the source and build a new artifact rather than silently rebuilding a different version under the same identity. Supply environment-specific configuration when deploying, and keep secrets outside the artifact.
 
+## Release Small Changes, Learn Quickly
+
+Releasing often means making small, finished increments of value available, such as a focused bug fix or one narrowly scoped feature. It does not mean pushing every commit or AI-generated change straight to production. Small releases are easier to test and make it easier to connect a problem to the change that caused it. Choose a pace the team can verify and support; release frequency is not a goal by itself.
+
+When deployments are small and well checked, deploying often can:
+
+- expose configuration or integration problems earlier, while fewer changes are involved;
+- make changes easier to review and narrow down when something goes wrong;
+- get fixes and improvements to users sooner, allowing the team to learn from feedback;
+- make the deployment process routine and reveal manual steps that could be automated.
+
+**Deployment** places an artifact in an environment; **release** makes its capability available to users. A deployment to a test environment is not yet a production release.
+
+AI tools can help produce code and tests more quickly, which can make short feedback loops more valuable. But generated code is a proposal, not proof that a change works. Keep review, automated tests, security checks, staged rollout, monitoring, and rollback in the process. Increase release speed only as the team's ability to verify, diagnose, and recover keeps pace. See the [Git chapter](07-git.md) for branching workflows, and [OpenTelemetry](55-opentelemetry.md) for observing running applications.
+
 Database changes are part of the release plan too. A migration may need to run before or after application deployment, and should be compatible with any old and new application versions that can run during the transition. See the [database schema migrations chapter](37-database-schema-migrations.md) for review and rollout strategies.
 
 ## Choosing and Operating a Deployment
