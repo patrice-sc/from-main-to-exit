@@ -1,0 +1,12 @@
+# .NET build outputs
+**/bin/
+**/obj/
+
+# Local .NET publish outputs
+/artifacts/
+src/**/artifacts/
+
+# Terraform working data and state
+**/.terraform/
+*.tfstate
+*.tfstate.*

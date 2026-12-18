@@ -1,0 +1,51 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+
+  - task: UseDotNet@2
+    inputs:
+      packageType: sdk
+      version: 10.x
+    displayName: Install .NET 10 SDK
+
+  - task: TerraformInstaller@1
+    inputs:
+      terraformVersion: '1.17.3'
+    displayName: Install Terraform 1.17.3
+
+  - script: |
+      set -euo pipefail
+      terraform -chdir="$(Build.SourcesDirectory)/src/terraform-noop" init -input=false
+      terraform -chdir="$(Build.SourcesDirectory)/src/terraform-noop" validate
+      terraform -chdir="$(Build.SourcesDirectory)/src/terraform-noop" plan -input=false
+    displayName: Run Terraform checks
+
+  - script: |
+      dotnet publish src/hello-world/hello-world.csproj \
+        --configuration Release \
+        --os linux \
+        --arch x64 \
+        --output "$(Agent.TempDirectory)/publish" \
+        /t:PublishContainer \
+        -p:ContainerRepository=hello-world \
+        -p:ContainerImageTag=$(Build.BuildId) \
+        -p:LocalRegistry=Docker
+    displayName: Build Hello World container
+
+  - script: |
+      output="$(docker run --rm hello-world:$(Build.BuildId))"
+      printf '%s\n' "$output"
+      test "$output" = "Hello, world!"
+    displayName: Run Hello World container with Docker
+
+  - script: |
+      image="hello-world:$(Build.BuildId)"
+      docker inspect --type=image "$image"
+    displayName: Inspect Hello World container
