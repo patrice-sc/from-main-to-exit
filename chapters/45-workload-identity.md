@@ -91,6 +91,10 @@ Examples include:
 
 The workload should prove its environment and receive a token or role with only the required scope.
 
+### Self-Hosted Identity Experiments
+
+[Keycloak](https://www.keycloak.org/) is an open-source identity and access management server that supports OpenID Connect, OAuth 2.0, and SAML. It can provide a self-hosted identity provider for exploring application sign-in, tokens, and identity federation. Treat it as a learning option, not a replacement for the managed workload identity recommended by a production platform.
+
 ## Entra ID
 
 Microsoft Entra ID can issue identities for users, applications, managed identities, service principals, and workloads. See the [workload identities overview](https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-overview).

@@ -2,7 +2,7 @@
 
 ## Status
 
-This chapter is being developed. These initial notes cover installing tools with the Windows Package Manager; the remaining topics below will expand the PC setup journey.
+This chapter is being developed. These initial notes introduce the Windows Package Manager and several language toolchains; the remaining topics below will expand the PC setup journey.
 
 ## Planned Topics
 
@@ -38,3 +38,51 @@ winget upgrade --id Git.Git --exact
 ```
 
 See the [`winget show`](https://learn.microsoft.com/en-us/windows/package-manager/winget/show) and [`winget upgrade`](https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade) references for command options.
+
+## Language Runtimes and Project Tools
+
+An editor helps you work with code, but it does not necessarily run or build that code. A **runtime** executes a program; a **package manager** downloads and tracks reusable packages; and a **command-line tool** performs a focused development task. One product may provide several of these jobs, but they are still different roles.
+
+Projects describe their dependencies in manifest files and often include a lockfile recording the exact versions selected. Keep those files with the project so that other developers and automated builds can recreate a compatible environment. Do not confuse a tool installed for your whole user account with one whose version is recorded by the project.
+
+### Python and uv
+
+[Python](https://www.python.org/) is a programming language; a Python interpreter executes its programs. [uv](https://docs.astral.sh/uv/) is a separate tool that can install Python versions, manage project dependencies and virtual environments, and run Python programs or command-line tools.
+
+For example, create and run a small project:
+
+```text
+uv init hello-world
+cd hello-world
+uv run hello-world
+```
+
+`uv init` creates the project metadata in `pyproject.toml`. Running the project with `uv run` creates or updates its environment as needed. uv records resolved dependencies in `uv.lock`; commit that lockfile so another machine can reproduce the selected versions. Let uv update the lockfile rather than editing it by hand. See the [uv project guide](https://docs.astral.sh/uv/guides/projects/) for details.
+
+### JavaScript and Node.js
+
+[Node.js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs) is a runtime for JavaScript outside a web browser. [npm](https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager) is its standard package manager: projects declare dependencies and scripts in `package.json`, while `package-lock.json` records a resolved dependency tree.
+
+In a Node.js project, `npm install` installs dependencies and can update the lockfile. `npm ci` is intended for clean, repeatable installs, such as in continuous integration: it requires a lockfile, removes the existing `node_modules` directory, and fails rather than changing a lockfile that disagrees with `package.json`. Run a script declared by the project with `npm run test` (if it defines a `test` script).
+
+`npx` runs a command provided by an npm package. For example, `npx eslint .` can run ESLint when it is available in the project. If the requested package is not installed locally, `npx` may fetch it into the npm cache and ask before running it. Treat that as running third-party code: check the package identity and trust it first. For repeatable project work, prefer declaring tools in `package.json` and committing the lockfile rather than relying on an unpinned package fetched on demand. See the [npx documentation](https://docs.npmjs.com/cli/v11/commands/npx) and [`npm ci` documentation](https://docs.npmjs.com/cli/v11/commands/npm-ci).
+
+### .NET CLI Tools
+
+The .NET SDK includes the `dotnet` command-line interface for building and running .NET projects. A .NET tool is a separately packaged command-line application, distributed as a NuGet package. A **global tool** is installed for your user; a **local tool** has its version recorded in a repository manifest, so the project can share the tool version with contributors.
+
+For example, a repository can pin the Entity Framework Core command-line tool as a local tool:
+
+```text
+dotnet new tool-manifest
+dotnet tool install dotnet-ef
+```
+
+The manifest is saved as `.config/dotnet-tools.json`. Commit it with the project. After cloning the repository, restore its listed tools and run the tool from the repository directory:
+
+```text
+dotnet tool restore
+dotnet tool run dotnet-ef --version
+```
+
+The [database migrations chapter](37-database-schema-migrations.md) shows what `dotnet-ef` can do. A global install, such as `dotnet tool install --global dotnet-ef`, is convenient for personal use, but its version is not controlled by an individual project. .NET tools run with the permissions of the current user, so install tools only from publishers and sources you trust. See Microsoft's documentation for [global and local .NET tools](https://learn.microsoft.com/en-us/dotnet/core/tools/global-tools).

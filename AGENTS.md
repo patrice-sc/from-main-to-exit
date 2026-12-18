@@ -28,3 +28,8 @@ This repository teaches programming and computer systems from first principles, 
 - Add new material rather than rewriting unrelated chapters.
 - Preserve the tone of an experienced programmer sharing a practical journey.
 - Use diagrams or small projects when they make system behavior easier to understand.
+
+## Commit and Branch Conventions
+
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md) for commit-message, branch-name, and release-versioning guidance.
+- Do not duplicate those conventions in other `AGENTS.md` files.

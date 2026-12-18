@@ -7,7 +7,7 @@
 - I brainstormed with AI to find a memorable name for a project that covers the complete developer journey.
 - I am adding Git to preserve and share the work.
 
-The journey will follow this practical order:
+The long-term learning journey is intended to follow this practical order. Some stages below are future work and do not yet have chapters; the [chapter index](chapters/README.md) lists material that exists, and [ROADMAP.md](ROADMAP.md) tracks candidate topics.
 
 1. Prepare the PC and install the essential tools.
 2. Install VS Code and learn to use it for writing, navigation, and debugging.
@@ -23,20 +23,27 @@ This repository starts in the era of AI and is written from the perspective of a
 ## Chapter Skeleton
 
 See the [chapter index](chapters/README.md).
+See [ROADMAP.md](ROADMAP.md) for candidate topics that have not yet been written.
 
 - [PC and Essential Tools](chapters/01-pc-and-tools.md)
-- [VS Code](chapters/05-vscode.md)
-- [AI-Assisted Learning](chapters/10-ai-assisted-learning.md)
-- [Git and Repository Setup](chapters/15-git-and-repository.md)
-- [From Operating System to Process](chapters/20-operating-system-to-process.md)
-- [From the First Program to the Full Application](chapters/25-first-program-to-application.md)
+- [Visual Studio Code](chapters/05-vscode.md)
+- [Agent Instructions and Repository Conventions](chapters/10-agent-instructions-and-repository-conventions.md)
 - [JSON, JSONC, TOML, and YAML](chapters/30-configuration-file-formats.md)
 - [Parquet and Data Ecosystem Governance](chapters/35-data-formats-and-governance.md)
+- [Database Schema Migrations](chapters/37-database-schema-migrations.md)
+- [Network Protocols and Email](chapters/42-network-protocols.md)
 - [Application and Transport Security](chapters/40-security-cve-owasp-csp-ssllabs.md)
+- [Browser APIs, Baseline, and Accessible Interfaces](chapters/44-browser-apis-and-accessibility.md)
 - [Workload Identity and Access](chapters/45-workload-identity.md)
 - [Deployment Packages, Virtual Machines, and Containers](chapters/50-deployment-packages-vms-containers.md)
 - [OpenTelemetry](chapters/55-opentelemetry.md)
 - [Aspire](chapters/60-aspire.md)
 - [Legacy .NET Framework 4.x and Modernization](chapters/65-dotnet-framework-legacy-modernization.md)
+
+## Code Areas
+
+- [`src/`](src/) will hold the canonical, runnable code developed alongside the chapters.
+- [`src_/`](src_/) is a staging area for candidate code from other repositories. Record its origin and license, then review and move useful parts into `src/` incrementally.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for the shared branch-name and commit-message conventions.
 
 And here we go.
