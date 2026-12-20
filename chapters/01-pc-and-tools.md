@@ -6,12 +6,26 @@ This chapter is being developed. These initial notes introduce the Windows Packa
 
 ## Planned Topics
 
+- A brief history of personal computers
 - Operating system and development environment
 - Package managers
 - Terminal and shell
 - Installing development tools
 
-## Installing Tools with winget
+## A Short History of Personal Computers
+
+The PC on a desk is the result of several layers of ideas built over time: a processor runs instructions, an operating system manages programs and files, and firmware prepares the hardware before the operating system starts.
+
+- **1971 — Intel 4004:** one of the first commercially available microprocessors, it put a computer's central processing unit (CPU) on a single chip. It was a 4-bit processor, designed originally for calculator use.
+- **Mid-1970s — Z80 and 6502:** these affordable 8-bit processors helped make personal computers practical. The Z80 could run software written for the Intel 8080, including many programs for the CP/M operating system. The MOS 6502 powered computers such as the Apple II and Commodore 8-bit machines.
+- **1970s–1980s — CP/M and MS-DOS:** CP/M, made by Digital Research, became a popular operating system for 8-bit business computers. Microsoft's MS-DOS became widely used on IBM-compatible PCs in the 1980s; its predecessor, 86-DOS, was influenced by CP/M.
+- **1985 onward — Windows:** early Windows versions provided a graphical environment that ran on top of MS-DOS. Later Windows NT-based versions developed into a separate operating-system family.
+- **1991 onward — GNU/Linux:** Linus Torvalds released the Linux kernel, which people combined with GNU tools and other software to make complete operating systems. These systems are commonly distributed as GNU/Linux distributions, often shortened to “Linux.”
+- **Late 1990s–2010s — BIOS to UEFI:** Intel began developing EFI in the late 1990s, and published its EFI 1.10 specification in 2002. The UEFI Forum formed in 2005; UEFI 2.0 followed in 2006. UEFI became common on PCs during the 2010s. Firmware is software stored on the computer that runs before the operating system: the traditional PC BIOS initializes hardware and starts the boot process, while UEFI is its newer successor, with support for modern hardware and larger disks. UEFI is not an operating system; it hands control to one.
+
+These are connected milestones, not interchangeable parts. A processor executes instructions; CP/M or MS-DOS manages programs and files; BIOS or UEFI prepares the machine to start that operating system. This distinction helps explain the layers involved when a computer powers on and eventually runs an application.
+
+## Windows: Installing Tools with winget
 
 On Windows, the [Windows Package Manager (`winget`)](https://learn.microsoft.com/en-us/windows/package-manager/winget/) can search for, inspect, install, and upgrade applications from PowerShell or Windows Terminal.
 
@@ -39,7 +53,7 @@ winget upgrade --id Git.Git --exact
 
 See the [`winget show`](https://learn.microsoft.com/en-us/windows/package-manager/winget/show) and [`winget upgrade`](https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade) references for command options.
 
-## Linux Development with WSL
+## Linux: Development with WSL
 
 The [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/) lets you run a Linux distribution and its command-line tools alongside Windows. A distribution such as Ubuntu supplies Linux programs and its own package manager; WSL provides the Windows integration and the environment in which that distribution runs.
 
@@ -62,9 +76,9 @@ The first command reports WSL component versions. The second lists installed dis
 
 Updating WSL with `wsl --update` updates the WSL platform, not the Linux packages inside a distribution. Use that distribution's package manager to update its programs. The [WSL basic commands reference](https://learn.microsoft.com/en-us/windows/wsl/basic-commands) describes these commands and their effects.
 
-WSL distributions and WSL Containers are related but distinct: one provides a Linux environment for command-line programs, while the other provides a separate way to manage Linux containers on Windows. The [deployment chapter](50-deployment-packages-vms-containers.md) introduces WSL Containers.
+WSL can also be used with Linux container tools. A WSL distribution is a Linux environment, not itself a container. The [deployment chapter](50-deployment-packages-vms-containers.md) introduces containers and explains how they differ from virtual machines.
 
-## Language Runtimes and Project Tools
+## Cross-Platform Language Runtimes and Project Tools
 
 An editor helps you work with code, but it does not necessarily run or build that code. A **runtime** executes a program; a **package manager** downloads and tracks reusable packages; and a **command-line tool** performs a focused development task. One product may provide several of these jobs, but they are still different roles.
 
