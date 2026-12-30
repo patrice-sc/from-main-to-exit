@@ -20,7 +20,7 @@ A workload identity should be issued to the workload rather than stored as a sha
 
 ## Developer-Machine Identity
 
-A developer should normally sign in to cloud and source systems with a personal identity protected by MFA. That identity should authorize development actions, not production secrets.
+A developer should normally sign in to cloud and source systems with a personal identity protected by multi-factor authentication (MFA). That identity should authorize development actions, not production secrets.
 
 Developer workflows may use:
 
@@ -41,7 +41,7 @@ Development, UAT, and production should use separate identities and generally se
 - production should require strong approval, restricted access, and short-lived credentials;
 - failure in development should not grant access to production.
 
-IAM boundaries, subscriptions, accounts, projects, resource groups, networks, and secret stores should reinforce this separation.
+Identity and access management (IAM) boundaries, subscriptions, accounts, projects, resource groups, networks, and secret stores should reinforce this separation.
 
 ## Windows and On-Premises Identity
 
@@ -106,7 +106,7 @@ Microsoft Entra ID can issue identities for users, applications, managed identit
 [SPIFFE](https://spiffe.io/docs/latest/spiffe-about/overview/) is an open identity standard for workloads.
 
 - a SPIFFE ID identifies a workload;
-- a SVID is a short-lived identity document or credential;
+- a SPIFFE Verifiable Identity Document (SVID) is a short-lived identity document or credential;
 - workloads authenticate with SVIDs instead of fixed secrets;
 - trust is tied to platform-attested workload properties.
 

@@ -16,7 +16,7 @@ This chapter is being developed. These initial notes introduce the Windows Packa
 
 The PC on a desk is the result of several layers of ideas built over time: a processor runs instructions, an operating system manages programs and files, and firmware prepares the hardware before the operating system starts.
 
-- **1971 — Intel 4004:** one of the first commercially available microprocessors, it put a computer's central processing unit (CPU) on a single chip. It was a 4-bit processor, designed originally for calculator use.
+- **1971 — Intel 4004:** one of the first commercially available microprocessors. It put a computer's central processing unit (CPU) on a single chip. It had a 4-bit design and was first made for calculators.
 - **Mid-1970s — Z80 and 6502:** these affordable 8-bit processors helped make personal computers practical. The Z80 could run software written for the Intel 8080, including many programs for the CP/M operating system. The MOS 6502 powered computers such as the Apple II and Commodore 8-bit machines.
 - **1970s–1980s — CP/M and MS-DOS:** CP/M, made by Digital Research, became a popular operating system for 8-bit business computers. Microsoft's MS-DOS became widely used on IBM-compatible PCs in the 1980s; its predecessor, 86-DOS, was influenced by CP/M.
 - **1985 onward — Windows:** early Windows versions provided a graphical environment that ran on top of MS-DOS. Later Windows NT-based versions developed into a separate operating-system family.

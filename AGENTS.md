@@ -7,7 +7,7 @@ This repository teaches programming and software systems from first principles, 
 ## Writing Guidelines
 
 - Keep explanations beginner-friendly.
-- Introduce technical terms before using them.
+- Use ASD-STE100 (Simplified Technical English) principles where they help: write clearly, keep sentences short, use terms consistently, and explain technical terms before use.
 - Explain not only what code does, but why it is written that way.
 - Prefer clear, complete examples over abstract explanations.
 - Show how a concept connects to the broader journey through the system.

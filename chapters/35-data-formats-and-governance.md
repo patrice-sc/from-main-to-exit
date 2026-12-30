@@ -16,7 +16,7 @@ This chapter introduces column-oriented data storage and tools used to discover,
 
 ## Medallion Architecture
 
-The **medallion architecture** is a data design pattern that organizes datasets into layers as their structure and quality are progressively improved. The common names are **Bronze**, **Silver**, and **Gold**. It is a pattern, not a file format, product, or mandatory standard; teams can adapt it to their data and operational needs.
+The **medallion architecture** is a data design pattern. It organizes datasets into layers as teams improve their structure and quality. The common layer names are **Bronze**, **Silver**, and **Gold**. It is a pattern, not a file format, product, or mandatory standard. Teams can adapt it to their data and operational needs.
 
 | Layer | Typical purpose |
 | --- | --- |
@@ -24,7 +24,7 @@ The **medallion architecture** is a data design pattern that organizes datasets 
 | Silver | Clean, validate, standardize, and combine data for reliable downstream use. |
 | Gold | Publish curated, often aggregated datasets for specific business or analytical needs. |
 
-These are logical roles, not necessarily three separate copies of every dataset. The pattern does not automatically make data correct, secure, or transactional: pipelines must implement validation and access controls, and the storage technology must provide any required transaction guarantees. In particular, raw Bronze data can still contain sensitive information and needs appropriate protection.
+These are logical roles, not necessarily three separate copies of every dataset. The pattern does not make data correct, secure, or transactional by itself. Pipelines must validate data and enforce access controls. Storage technology must provide any required transaction guarantees. Raw Bronze data can still contain sensitive information, so protect it.
 
 The pattern connects to the other topics in this chapter:
 
@@ -37,7 +37,7 @@ See the [Medallion lakehouse architecture overview](https://docs.databricks.com/
 
 ## Enterprise Master Data
 
-**Master data** describes important business entities shared by multiple processes and systems, such as customers, products, suppliers, and locations. This differs from **transaction data**, which records events such as orders, payments, or deliveries. **Master Data Management (MDM)** is the organizational practice of keeping this shared data consistently defined, governed, and usable across the enterprise.
+**Master data** describes important business entities shared by multiple processes and systems. Examples include customers, products, suppliers, and locations. **Transaction data** records events such as orders, payments, or deliveries. **Master Data Management (MDM)** is the organizational practice of keeping this shared data consistently defined, governed, and usable across the enterprise.
 
 An MDM effort commonly establishes:
 
@@ -46,7 +46,7 @@ An MDM effort commonly establishes:
 - validation, deduplication, and conflict-resolution rules;
 - controls for access, change history, and distributing updates to consuming systems.
 
-A **golden record** is a reconciled view assembled from one or more source records. It is not automatically perfect or the sole source of truth: teams need explicit rules for deciding which sources and attributes are authoritative, how conflicts are resolved, and how changes are audited. MDM can be implemented with different architectures; it does not necessarily require one central database.
+A **golden record** is a reconciled view assembled from one or more source records. It is not automatically perfect or the sole source of truth. Teams need rules for deciding which sources and attributes are authoritative. They also need rules for resolving conflicts and auditing changes. MDM can use different architectures. It does not require one central database.
 
 MDM and the medallion pattern answer different questions. MDM asks how an organization identifies and governs shared entities. Medallion layers describe how datasets are progressively refined. A lakehouse pipeline may produce or consume mastered customer or product data in its Silver or Gold layer, but master data is not another medallion layer.
 
