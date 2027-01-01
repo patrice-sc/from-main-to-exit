@@ -3,6 +3,11 @@ trigger:
     include:
       - main
 
+pr:
+  branches:
+    include:
+      - main
+
 pool:
   vmImage: ubuntu-latest
 
@@ -22,6 +27,7 @@ steps:
 
   - script: |
       set -euo pipefail
+      terraform -chdir="$(Build.SourcesDirectory)/src/terraform-noop" fmt -check -recursive
       terraform -chdir="$(Build.SourcesDirectory)/src/terraform-noop" init -input=false
       terraform -chdir="$(Build.SourcesDirectory)/src/terraform-noop" validate
       terraform -chdir="$(Build.SourcesDirectory)/src/terraform-noop" plan -input=false
