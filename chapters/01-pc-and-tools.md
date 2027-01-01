@@ -78,6 +78,8 @@ Updating WSL with `wsl --update` updates the WSL platform, not the Linux package
 
 WSL can also be used with Linux container tools. A WSL distribution is a Linux environment, not itself a container. The [deployment chapter](50-deployment-packages-vms-containers.md) introduces containers and explains how they differ from virtual machines.
 
+On supported Windows versions, [WSLg](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps) can run Linux graphical applications alongside Windows apps. It is optional: the command-line tools in this chapter do not need it. Microsoft's guide lists the supported Windows versions and setup requirements.
+
 ## Cross-Platform Language Runtimes and Project Tools
 
 An editor helps you work with code, but it does not necessarily run or build that code. A **runtime** executes a program; a **package manager** downloads and tracks reusable packages; and a **command-line tool** performs a focused development task. One product may provide several of these jobs, but they are still different roles.

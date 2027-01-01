@@ -12,6 +12,8 @@ The Explorer shows the folder and its files. Select a file to edit it, and save 
 
 An **[extension](https://code.visualstudio.com/docs/configure/extensions/extensions)** adds support for a language, tool, or workflow. Start with extensions that solve a real need, such as language support or debugging. Extensions are software from their publishers, so review who provides them and what access they need before installing.
 
+For example, [SonarQube for IDE](https://docs.sonarsource.com/sonarqube-for-vs-code/) can show code-analysis feedback in VS Code as you work. Its findings are suggestions to investigate, not proof of a defect: review the code and context before changing it or treating it as a confirmed issue.
+
 The [integrated terminal](https://code.visualstudio.com/docs/terminal/basics) runs a shell inside the editor. It is still a real terminal: commands affect files and programs on the computer, and the current folder matters. VS Code does not make a command safe simply by displaying it in the editor.
 
 [Debugging](https://code.visualstudio.com/docs/debugtest/debugging) lets you pause a running program at a **breakpoint**, inspect values, and step through instructions. The editor provides the interface, while a language extension or debugger connects it to the program. Available debugging features depend on the language and installed tools.

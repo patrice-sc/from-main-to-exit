@@ -14,6 +14,18 @@ This chapter introduces column-oriented data storage and tools used to discover,
 - is widely used with data lakes and analytical engines;
 - requires a schema and compatible tooling.
 
+### Tools and Services That Work with Parquet
+
+Parquet is a file format, not a query engine or a hosted service. These examples show different ways tools and services work with Parquet:
+
+| Tool or service | How it works with Parquet |
+| --- | --- |
+| [DuckDB](https://duckdb.org/docs/stable/data/parquet/overview) | A local analytical database that can read and write Parquet files. For .NET applications, [DuckDB.NET](https://duckdb.org/docs/stable/clients/dotnet.html) is a separate ADO.NET provider for DuckDB. |
+| [Microsoft.Data.Analysis `DataFrame`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.analysis.dataframe?view=ml-dotnet-preview) | A .NET tabular data API with built-in CSV helpers, but no built-in Parquet read/write APIs. Use a separate Parquet-capable library or engine when Parquet I/O is needed. |
+| [.NET for Apache Spark](https://learn.microsoft.com/en-us/dotnet/spark/tutorials/get-started) | Lets .NET code use Apache Spark, which can read and write Parquet files. Microsoft's setup guide lists .NET, Java, and a compatible Spark installation; it also warns that the project targets out-of-support .NET Core 3.1, so check current support before choosing it. |
+| [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) and [Athena](https://docs.aws.amazon.com/athena/latest/ug/what-is.html) | S3 is object storage for the files; Athena is a query service that can query Parquet data stored in S3. |
+| [Microsoft Fabric Lakehouse](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables) | Delta Lake is the default table format for lakehouse tables. Fabric Spark also supports reading Parquet files; support for Parquet files does not make Parquet the default table format. |
+
 ## Medallion Architecture
 
 The **medallion architecture** is a data design pattern. It organizes datasets into layers as teams improve their structure and quality. The common layer names are **Bronze**, **Silver**, and **Gold**. It is a pattern, not a file format, product, or mandatory standard. Teams can adapt it to their data and operational needs.
