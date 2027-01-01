@@ -78,6 +78,57 @@ Cloud platforms offer separate services for storing container images and running
 
 These are not exact one-to-one matches: ECS uses AWS's orchestration model, whereas AKS is Kubernetes. Choose the runtime service according to the level of control and Kubernetes compatibility the application needs; the registry and runtime do not have to come from the same provider.
 
+## Deploying a Container from Azure DevOps to AWS
+
+The current Azure Pipelines example builds and tests a container on the build agent. To deploy it to AWS, use Terraform to describe the AWS resources and deployment settings. Amazon ECR stores the image; a separate AWS service runs it.
+
+A first-time setup uses Terraform to create the ECR repository, access roles, and the selected runtime's resources. For each application release, the pipeline can use this flow:
+
+```text
+Validate and test
+       |
+Build one versioned image
+       |
+Push it to Amazon ECR
+       |
+Terraform plan with the image digest
+       |
+Approved Terraform apply
+       |
+Check the deployed application
+```
+
+Give each image a unique tag based on the commit or build, and record its image digest. Use the digest, which identifies the exact image content, as a Terraform input when deploying or promoting it. Do not rebuild the image for each environment. Keep environment settings outside the image.
+
+Terraform manages infrastructure and the service's reference to an image. The pipeline should still build and test the container, then push it to ECR with a container tool such as Docker and AWS authentication, for example through the AWS CLI. This keeps image creation in the build step and infrastructure changes in Terraform, instead of hiding a container push inside Terraform.
+
+### Fit it into the existing pipeline
+
+The current root pipeline can grow in stages without changing its existing checks:
+
+1. **Validate** on pull requests and `main`: keep the existing Terraform formatting, initialization, and validation checks, plus the container build, local HTTP check, and image inspection. Do not give untrusted pull requests AWS credentials. Run any AWS-connected Terraform plan only in a trusted job with read-only permissions.
+2. **Provision** through a protected environment: use Terraform to create or update the ECR repository, required IAM roles, and the chosen runtime. This can be a separate first-time or infrastructure-change stage.
+3. **Publish** on `main` only: push the already-tested image to ECR and pass its digest to the deployment stage. Keep build, test, and push on the same agent/job, or explicitly transfer the image between jobs; do not rebuild a different image under the same tag. Pull requests should not publish deployment artifacts.
+4. **Deploy to a test environment**: run Terraform plan with the image digest, review the proposed change, then run an approved apply. Check the resulting URL or function.
+5. **Promote to production**: require the team's approval, then apply the same image digest to production. Keep the previous known-good version available for rollback.
+
+Keep the root `azure-pipelines.yml` readable while it is small. When the workflow is reused or grows, move shared steps into YAML templates, for example a template for publishing an image and a template for Terraform plan and apply. Pass project-specific values as parameters rather than copying the whole pipeline. Azure Pipelines documents [YAML templates](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates?view=azure-devops) and [environments and approvals](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/environments?view=azure-devops).
+
+Use a remote Terraform state backend with access control, encryption, and locking. Keep state separate for each environment, and protect any saved plan artifact because it can contain sensitive values. Use separate, least-privilege permissions for publishing images and running Terraform.
+
+Terraform and the ECR push step both need AWS credentials. Use a supported short-lived federated identity or an agent identity where available, and grant each pipeline stage only the permissions it needs. Do not put credentials in YAML or source control. See [Workload Identity and Access](45-workload-identity.md).
+
+Keep account IDs, Region, repository name, image digest, environment, and target-specific settings as explicit inputs. These are placeholders in this sketch, not values to copy into a shared Terraform module. Pin the Terraform AWS provider version and check that its resource schemas support the features you select.
+
+### Choose the AWS runtime
+
+The ECR publishing stage can be shared. Terraform uses different resources and application packaging for each target.
+
+- **AWS Lambda with a container image** runs a function, not a general-purpose web server. The image must implement Lambda's runtime API through an AWS base image or a compatible runtime interface client. An ASP.NET Core API may need a Lambda web adapter or a change to its hosting model; the current Hello World container is not automatically a Lambda image just because it is in ECR. Lambda's ECR image repository must be in the same AWS Region as the function. Terraform can manage the repository with the [terraform-aws-modules ECR module](https://github.com/terraform-aws-modules/terraform-aws-ecr) and the function with [`aws_lambda_function`](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function). See AWS's [container image requirements](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html).
+- **Amazon ECS Express Mode** is designed for containerized web applications and APIs. It creates a Fargate-based ECS service and configures supporting resources, including a load balancer with HTTPS, networking, monitoring, and scaling. It needs a container image plus task-execution and infrastructure roles. The AWS account pays for the resources it creates. The Terraform AWS provider has an [`aws_ecs_express_gateway_service`](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecs_express_gateway_service) resource for this service. See the [ECS Express Mode overview](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html).
+
+For the current ASP.NET Core HTTP API, ECS Express Mode is the closer fit because it can run the web container as a service. Lambda can also be an option, but only after selecting and testing the required Lambda-compatible hosting approach. In either case, Terraform receives the ECR image digest produced by the publish step and updates the selected runtime.
+
 ## Build Once, Promote Deliberately
 
 A continuous integration and delivery (CI/CD) pipeline automates checks and the steps that prepare or release an application. A useful release process builds a versioned package or container image once, tests that artifact, and promotes that same artifact through development, user acceptance testing, and production. This makes it possible to identify which tested version is running in each environment.

@@ -36,7 +36,7 @@ See [ROADMAP.md](ROADMAP.md) for candidate topics that have not yet been written
 - [Application and Transport Security](chapters/40-security-cve-owasp-csp-ssllabs.md)
 - [Browser APIs, Baseline, and Accessible Interfaces](chapters/44-browser-apis-and-accessibility.md)
 - [Workload Identity and Access](chapters/45-workload-identity.md)
-- [Deployment Packages, Virtual Machines, and Containers](chapters/50-deployment-packages-vms-containers.md)
+- [Deployment Packages, Virtual Machines, and Containers](chapters/50-deployment-packages-vms-containers.md#deploying-a-container-from-azure-devops-to-aws)
 - [OpenTelemetry](chapters/55-opentelemetry.md)
 - [Aspire](chapters/60-aspire.md)
 - [Legacy .NET Framework 4.x and Modernization](chapters/65-dotnet-framework-legacy-modernization.md)
@@ -58,6 +58,10 @@ See [ROADMAP.md](ROADMAP.md) for candidate topics that have not yet been written
 The root [`azure-pipelines.yml`](azure-pipelines.yml) defines the current CI pipeline. It runs for changes to `main` and for GitHub pull requests that target `main`. It checks Terraform formatting, validation, and the planned changes. It also builds the Hello World container, runs it, checks the HTTP response, and inspects the image. The pipeline does not deploy to Azure or push the image to a registry.
 
 Keep the pipeline in this file while it remains small. Put reusable YAML templates in `pipelines/templates/` when needed. If sharing templates from another repository later, declare it as a repository resource and reference templates by alias. Azure Pipelines uses “resources” for external dependencies, so avoid that name for a templates folder.
+
+The [AWS deployment sketch](chapters/50-deployment-packages-vms-containers.md#deploying-a-container-from-azure-devops-to-aws) describes how ECR publishing and gated Terraform plan/apply stages could extend this pipeline. It is guidance only; the current YAML remains a build-and-test pipeline.
+
+The [AWS Terraform layout](src/terraform-aws/README.md) separates the ECR registry from future ECS Express Mode and Lambda deployment roots. A shared values file and environment-specific `.tfvars` files support `dev`, `uat`, and `prd`; CI does not create AWS resources.
 
 See Microsoft's documentation on [YAML templates](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates?view=azure-devops) and [pipeline resources](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/resources?view=azure-devops).
 

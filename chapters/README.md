@@ -11,7 +11,7 @@
 9. [Application and Transport Security](40-security-cve-owasp-csp-ssllabs.md)
 10. [Browser APIs, Baseline, and Accessible Interfaces](44-browser-apis-and-accessibility.md)
 11. [Workload Identity and Access](45-workload-identity.md)
-12. [Deployment Packages, Virtual Machines, and Containers](50-deployment-packages-vms-containers.md)
+12. [Deployment Packages, Virtual Machines, and Containers](50-deployment-packages-vms-containers.md#deploying-a-container-from-azure-devops-to-aws)
 13. [OpenTelemetry](55-opentelemetry.md)
 14. [Aspire](60-aspire.md)
 15. [Legacy .NET Framework 4.x and Modernization](65-dotnet-framework-legacy-modernization.md)
