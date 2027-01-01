@@ -101,6 +101,82 @@ Microsoft Entra ID can issue identities for users, applications, managed identit
 
 [Managed identities](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview) can be used for Azure resources without storing application secrets. [Workload identity federation](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation) can allow external systems or CI/CD pipelines to exchange a trusted assertion for a short-lived Azure credential.
 
+## Azure DevOps Pipelines to AWS
+
+Azure DevOps can issue an OpenID Connect (OIDC) token for a pipeline job. AWS Security Token Service (STS) can exchange that token for short-lived credentials for an IAM role. This avoids saving long-lived AWS access keys in Azure DevOps.
+
+The setup has two parts: Azure DevOps provides the token and service connection, and AWS trusts that token through an IAM OIDC identity provider and role. This section covers only the AWS-side steps. For the full flow, see [the AWS Toolkit federation walkthrough](https://aws.amazon.com/blogs/modernizing-with-aws/how-to-federate-into-aws-from-azure-devops-using-openid-connect/).
+
+### Before changing AWS
+
+Ask an AWS administrator to perform these steps or grant the required IAM permissions. Creating the identity provider and role requires permission to manage IAM identity providers and roles.
+
+First, configure an Azure DevOps AWS service connection to use OIDC and note its exact name. The AWS Toolkit for Azure DevOps version 1.15.0 or later supports this flow. Run a small pipeline task with that service connection to obtain these three values from its log:
+
+- **Issuer**: the Azure DevOps token URL, normally `https://vstoken.dev.azure.com/<organization-guid>`.
+- **Audience**: `api://AzureADTokenExchange`.
+- **Subject**: the service-connection identity, normally `sc://<organization-name>/<project-name>/<service-connection-name>`.
+
+The organization GUID in the issuer is not the organization name in the subject. Copy the values from the token log; do not guess them. The initial pipeline run may fail because AWS is not configured yet. Do not share or publish the token itself.
+
+### Add the IAM OIDC identity provider
+
+In the AWS Management Console, open **IAM → Identity providers**, then choose **Add provider**:
+
+1. Select **OpenID Connect**.
+2. Enter the issuer URL from the pipeline log as the provider URL.
+3. Enter `api://AzureADTokenExchange` as the audience.
+4. Create the provider and note its ARN. The role trust policy will refer to this provider.
+
+An OIDC identity provider tells AWS which issuer it can trust. It does not grant that issuer access to AWS resources by itself.
+
+### Create a role with a narrow trust policy
+
+In **IAM → Roles**, create a role for **Web identity**. Select the OIDC provider just created and the `api://AzureADTokenExchange` audience. In the role's trust policy, allow `sts:AssumeRoleWithWebIdentity` only when both the audience and subject match the values for this pipeline service connection.
+
+The trust policy has this shape. Replace every example account, organization, project, and service-connection value with the values for your setup:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::123456789012:oidc-provider/vstoken.dev.azure.com/00000000-0000-0000-0000-000000000000"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "vstoken.dev.azure.com/00000000-0000-0000-0000-000000000000:aud": "api://AzureADTokenExchange",
+          "vstoken.dev.azure.com/00000000-0000-0000-0000-000000000000:sub": "sc://ExampleOrganization/ExampleProject/aws-oidc-federation"
+        }
+      }
+    }
+  ]
+}
+```
+
+Use the provider ARN AWS created. In both condition keys, use the issuer hostname and organization GUID without `https://`. Keep the `sub` condition exact: it limits role assumption to one service connection. Do not replace it with a wildcard.
+
+The **trust policy** controls who can assume the role. The role's **permissions policy** controls what an assumed role can do. For background on AWS identities and policies, see the [AWS Toolkit IAM guidance](https://docs.aws.amazon.com/vsts/latest/userguide/security-iam.html). For the first identity check, leave the role without application permissions. Later, attach only the actions and resources required by the deployment, such as access to a specific ECR repository. Do not attach administrator access.
+
+### Choose separate deployment and runtime roles
+
+The Azure DevOps OIDC role is a **deployment role**. It is used by pipeline jobs to publish or change AWS resources. Applications use different **runtime roles** after they start. Do not give the pipeline role the permissions that the running application needs, or give the application permission to deploy itself.
+
+| Workload or service | Role and purpose | Starting permissions |
+| --- | --- | --- |
+| Azure DevOps pipeline | Use a separate OIDC deployment role for each environment, such as dev and production. | Grant only the deployment actions needed by that environment. If the pipeline must pass roles to AWS services, restrict `iam:PassRole` to the exact runtime or infrastructure role ARNs and the intended service. |
+| ECS Express Mode | Its infrastructure role lets ECS configure supporting infrastructure. Its task execution role lets ECS/Fargate pull the image, write logs, and retrieve configured secrets. The container's application uses a separate [ECS task role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) for its own AWS API calls. Follow the [Express Mode role setup](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html). | `AmazonECSTaskExecutionRolePolicy` is a common starting point for the task execution role. Add only the app permissions the task needs to its task role. |
+| AWS Lambda | Give each function a Lambda execution role for its runtime access. | `AWSLambdaBasicExecutionRole` provides basic CloudWatch Logs access. Add only the function's required AWS actions and resource ARNs. |
+| Amazon ECR | ECR is a registry, not an application role. Give the pipeline deployment role permission to push to the specific repository. For ECS image pulls, give the ECS task execution role the required pull access. | Scope repository actions to the repository ARN. `ecr:GetAuthorizationToken` must use `Resource: "*"`, while image upload actions can be scoped to the target repository. See [ECR IAM policy examples](https://docs.aws.amazon.com/AmazonECR/latest/userguide/security_iam_id-based-policy-examples.html). |
+| Amazon RDS for Aurora | The application runtime identity connects to the database; it should not receive permission to create or modify database infrastructure. | With [IAM database authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html), grant `rds-db:connect` only for the specific DB cluster resource ID and database user. Also create that database user and grant its SQL privileges. Alternatively, retrieve a database password from one specific Secrets Manager secret. |
+
+The exact deployment permissions depend on whether the pipeline uses Terraform, CloudFormation, or another deployment tool, and on which features it configures. Start with the narrow resource actions needed by the chosen method. Review the [ECS task execution role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html), [Lambda execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html), and the AWS Toolkit's [OIDC federation walkthrough](https://aws.amazon.com/blogs/modernizing-with-aws/how-to-federate-into-aws-from-azure-devops-using-openid-connect/) before applying policies. Validate policies with IAM Access Analyzer and test with a non-production environment first.
+
+After the AWS provider and role exist, rerun the Azure DevOps identity-check task. A successful `aws sts get-caller-identity` confirms that the pipeline assumed the expected role; it does not confirm that the role has permission to deploy. Add and test the deployment permissions as a separate step.
+
 ## SPIFFE and SPIRE
 
 [SPIFFE](https://spiffe.io/docs/latest/spiffe-about/overview/) is an open identity standard for workloads.
