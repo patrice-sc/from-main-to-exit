@@ -159,6 +159,20 @@ The trust policy has this shape. Replace every example account, organization, pr
 
 Use the provider ARN AWS created. In both condition keys, use the issuer hostname and organization GUID without `https://`. Keep the `sub` condition exact: it limits role assumption to one service connection. Do not replace it with a wildcard.
 
+### Separate environments and name them clearly
+
+Use a separate Azure DevOps service connection and AWS deployment role for each environment. Each service connection points to the matching role ARN, and each role's trust policy names that connection's exact subject. This makes it easier to limit permissions and protect production.
+
+| Environment | Azure DevOps service connection | AWS IAM role |
+| --- | --- | --- |
+| dev | `aws-oidc-dev` | `azdo-app-deploy-dev` |
+| uat | `aws-oidc-uat` | `azdo-app-deploy-uat` |
+| prd | `aws-oidc-prd` | `azdo-app-deploy-prd` |
+
+Authorize only the intended pipeline to use each service connection. Add approvals and branch or environment checks for `prd`. You can start with `dev` and add the other environments later.
+
+The OIDC provider is different from these roles. Reuse one provider for the Azure DevOps issuer in each AWS account. If dev, uat, and prd use separate AWS accounts, add the provider to each account. If they share an account, the same provider can be used by all three roles.
+
 The **trust policy** controls who can assume the role. The role's **permissions policy** controls what an assumed role can do. For background on AWS identities and policies, see the [AWS Toolkit IAM guidance](https://docs.aws.amazon.com/vsts/latest/userguide/security-iam.html). For the first identity check, leave the role without application permissions. Later, attach only the actions and resources required by the deployment, such as access to a specific ECR repository. Do not attach administrator access.
 
 ### Choose separate deployment and runtime roles
