@@ -47,6 +47,12 @@ See [ROADMAP.md](ROADMAP.md) for candidate topics that have not yet been written
 - [`src_/`](src_/) is a staging area for candidate code from other repositories. Record its origin and license, then review and move useful parts into `src/` incrementally.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for the shared branch-name and commit-message conventions.
 
+## Agent and Specification Examples
+
+- [Agent skill](skills/spec-authoring/SKILL.md): a task-specific workflow for drafting or reviewing a small specification.
+- [Specifications](specs/README.md): a reusable template and a filled example based on the Hello World API.
+- [Agent instructions and repository conventions](chapters/10-agent-instructions-and-repository-conventions.md): explains how these tools fit together.
+
 ## Azure Pipelines
 
 The root [`azure-pipelines.yml`](azure-pipelines.yml) defines the current CI pipeline. Keep it together while it remains small; put reusable YAML templates in `pipelines/templates/` when needed. If sharing templates from another repository later, declare it as a repository resource and reference templates by alias. Azure Pipelines uses “resources” for external dependencies, so avoid that name for a templates folder.

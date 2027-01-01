@@ -28,6 +28,7 @@ This repository teaches programming and software systems from first principles, 
 - Add new material rather than rewriting unrelated chapters.
 - Preserve the tone of an experienced programmer sharing a practical journey.
 - Use diagrams or small projects when they make system behavior easier to understand.
+- Task-specific agent skills are in [`skills/`](skills/). Use a skill when it matches the task; see the [agent instructions chapter](chapters/10-agent-instructions-and-repository-conventions.md) for how skills, specs, and `AGENTS.md` differ.
 
 ## Commit and Branch Conventions
 

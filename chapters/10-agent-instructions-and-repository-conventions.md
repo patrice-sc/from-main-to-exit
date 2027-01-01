@@ -15,6 +15,12 @@ Keep the audiences clear:
 
 The root [AGENTS.md](../AGENTS.md) contains guidance for the whole repository. The [src instructions](../src/AGENTS.md) and [src_ instructions](../src_/AGENTS.md) add guidance for those code areas. Agent tools differ in how they discover and combine instruction files, so check the tool's documentation rather than assuming every tool applies them identically.
 
+## Skills and Specifications
+
+An `AGENTS.md` file gives agents standing guidance for a repository or directory. A skill gives an agent a repeatable workflow for a specific kind of task, and a specification states the requirements and observable results for one change. In short: instructions guide work generally, skills guide a task, and specs define the outcome to verify.
+
+This repository keeps its [spec-authoring skill](../skills/spec-authoring/SKILL.md) in the top-level `skills/` directory, separate from any hosting provider's configuration. It also includes a [specification template](../specs/template.md) and a [filled baseline example](../specs/examples/hello-world-api.md). The skill follows the open [Agent Skills specification](https://agentskills.io/specification). Agent tools can use different skill discovery locations, so check the tool's documentation and adapt the location when needed; for example, [GitHub Copilot documents its supported locations](https://docs.github.com/en/copilot/concepts/customizations/agent-skills).
+
 ## Keep Conventions in One Place
 
 The root [CONTRIBUTING.md](../CONTRIBUTING.md) is the source of truth for both branch names and commit messages. Root and directory-level `AGENTS.md` files should point to it, not copy its rules. That way, a convention has one definition to update.
